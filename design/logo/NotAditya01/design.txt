@@ -1,0 +1,28 @@
+wiiwooh  /  Tilt. Swing. Play.
+Submitted by @NotAditya01 for issue #2
+
+Figma preview and source
+https://www.figma.com/design/3vSDDusAUIuboKjYfdSmui/wiiwooh?node-id=4-103
+
+The phone tilts as it would in a player's hands. The W on its screen
+traces a swing, and the same stroke shapes the two w's in the name.
+The two o's look up in the direction of the tilt.
+
+Colours
+#0E111B   Midnight      Host background, phone screen and outline
+#7C8CFF   Periwinkle    Host accent, motion trace, w's and outer ring
+#FFF9EB   Cream         Phone body and lettering
+#D6FF48   Lime          Motion bolts, dots and tagline background
+
+Type
+Custom vector lettering for wiiwooh
+Plus Jakarta Sans ExtraBold (800) for TILT. SWING. PLAY.
+https://fonts.google.com/specimen/Plus+Jakarta+Sans
+
+Transparent exports
+icon.png       1024 × 1024   Circular mark for 64 × 64 px placements
+banner.png     1880 × 606    Wordmark with tagline
+combined.png   2544 × 680    Icon and banner together
+
+Each PNG has a matching SVG with outlined lettering. The Figma preview
+shows the 64 px icon and both horizontal versions on cream and midnight.
