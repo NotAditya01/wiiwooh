@@ -1,6 +1,6 @@
 # wiiwooh logo assets
 
-@NotAditya01 submitted this original artwork for wiiwooh under the [project’s MIT license](../../../LICENSE). The design was created with AI assistance in Figma, including a generated phone sketch, refined vector paths and custom lettering.
+@NotAditya01 submitted this original artwork for wiiwooh under the [project’s MIT license](../../../LICENSE). The design was created in Figma, including a generated phone sketch, refined vector paths and custom lettering.
 
 | Files | Source | License |
 | --- | --- | --- |
