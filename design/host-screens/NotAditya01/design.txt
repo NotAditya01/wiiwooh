@@ -1,0 +1,52 @@
+wiiwooh: Host screens by @NotAditya01
+Issue #23 | 1920 x 1080 (16:9)
+
+Figma review link (anyone can view):
+https://www.figma.com/design/M8sCEQVxAvdsMXzpY9AVI4/wiiwooh-%E2%80%94-Host-Screens-%C2%B7--23-%C2%B7-NotAditya01?node-id=152348496-2
+
+Components page:
+https://www.figma.com/design/M8sCEQVxAvdsMXzpY9AVI4/wiiwooh-%E2%80%94-Host-Screens-%C2%B7--23-%C2%B7-NotAditya01?node-id=152348496-3
+
+Host screens: H1 to H7, with alternate states placed below the main frames.
+Components: foundations, buttons, status indicators, player cards, scoreboards, game and mode selectors, and room controls.
+
+PLAYER IDENTITY
+Each player keeps the same number, colour, and mascot for the whole round. Keep the player number visible on the reticle so people can track it without relying on colour alone.
+
+P1   #FF9D46   Orange   Mango, the fox
+P2   #55D6FF   Sky      Orbit, the alien
+P3   #5DE39E   Mint     Sprout, the frog
+P4   #FF81B5   Pink     Mochi, the rabbit
+
+INTERFACE COLOURS
+Ink            #0E1026     Panel          #1C2043
+Card           #272D55     Outline        #485083
+Main text      #FFF9EB     Secondary      #C4C9EA
+Primary action #D6FF48     Selected mode  #9EA8FF
+Waiting        #FFD566     Error          #FF8591
+Disabled fill  #373C5E     Disabled text  #ADB4D9
+Time left      #6559D9     Last 10 s      #ED4169
+Timer track    #D2CFE1     Overlay        #07091F at 56% or 72%
+Sky gradient   #0C0F27 -> #171840 -> #2D2672 -> #8054C7 -> #FF949E
+
+FONTS (SIL Open Font License 1.1)
+Lilita One Regular (400): headings, player names, scores, countdown
+Plus Jakarta Sans Bold (700) and ExtraBold (800): guidance, labels, controls
+JetBrains Mono ExtraBold (800): timer, room code, player numbers, captions
+The wordmark uses custom lettering. See LICENSE-ASSETS.md for font links and licenses.
+
+LAYOUT
+Spacing scale in px at 1920 x 1080:
+4 / 8 / 12 / 16 / 20 / 24 / 32 / 40 / 48 / 64 / 80 / 88 / 96
+Use an 88 px side margin in the lobby and keep all four seats in fixed positions. Scale the 16:9 stage uniformly to fit the display, and keep the centre of the playfield clear of persistent controls.
+
+STATE NOTES
+H1  Generate the QR code from the active HTTPS join URL at runtime. KITE and the local network address in the mockup are sample data. Keep the white quiet zone around the QR code.
+H2  Disable Start while any connected player still needs motion setup, and name that player below the button. An open seat does not block the round. Ask for confirmation before kicking a player. Party shows individual scores; Co-op shows one shared score.
+H3  Show 3, 2, and 1 for one second each, keeping the round clock paused until the overlay clears. The 1:00 timer is just an example.
+H4  Keep the clock centred and scores in seat order. Match the floating score colour to the player who made the slash.
+H5  Keep the same HUD positions. Match each reticle to its player's number and colour.
+H6  Rank by score. Keep a disconnected player's score visible with the Disconnected badge. Play again repeats the current setup; Back to lobby reopens the game picker.
+H7  Keep the room code visible during the 15-second recovery window, then offer a new room after expiry. When room creation fails, offer a retry.
+
+Build note: React + Tailwind for room controls, lobby, overlays, and results; Phaser for the playfield, sprites, trails, and reticles.
