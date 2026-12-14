@@ -1,0 +1,90 @@
+wiiwooh / Controller screens / @NotAditya01
+Issue #24 • 844 × 390 landscape; 390 × 844 portrait rotation prompt
+
+Figma (anyone can view)
+https://www.figma.com/design/sVwuZ4UYgtIijxwQE7vaRI?node-id=828106754-2
+
+Components
+https://www.figma.com/design/sVwuZ4UYgtIijxwQE7vaRI?node-id=828106754-3
+
+The screen page follows the join, motion permission, calibration, lobby,
+play and recovery flow. Components contains foundations and 41 editable
+component masters for actions, fields, colour choices, player identity,
+motion settings and status. Exported PNGs are Figma 1x exports.
+
+PLAYER COLOURS (consistent with host screens)
+P1 Orange #FF9D46 — Mango, fox
+P2 Sky    #55D6FF — Orbit, alien
+P3 Mint   #5DE39E — Sprout, frog
+P4 Pink   #FF81B5 — Mochi, rabbit
+Use player number and name alongside colour; keep identity fixed in play.
+
+INTERFACE
+Ink #0E1026               Panel #1C2043
+Card #272D55              Outline #485083
+Text #FFF9EB              Secondary #C4C9EA
+Muted #98A4D6             Primary action #D6FF48
+Iris #9EA8FF              Waiting #FFD566
+Error #FF8591             White #FFFFFF
+Disabled #373C5E          Disabled text #ADB4D9
+Button depth #89B432      Button shade #6A942A
+Pressed #A8CE35           Pressed shade #537222
+Pressed face #B7DA36      Danger depth #B84E66
+Dark shadow #080A1A       Overlay #080A18 (83%)
+Divider #343B66           Components panel #161A38
+
+TYPE (free fonts, SIL Open Font License 1.1)
+Lilita One Regular (400): display headings and game controls.
+Plus Jakarta Sans Bold (700) and ExtraBold (800): body, labels, buttons.
+JetBrains Mono ExtraBold (800): room codes, player numbers and values.
+Custom wordmark; sources and licenses in LICENSE-ASSETS.md.
+
+SPACING AND TOUCH
+4 / 8 / 12 / 16 / 20 / 24 / 32 / 40 / 48 / 56 / 64 px.
+Interactive targets are at least 48 × 48 px. Keep that minimum on smaller
+devices rather than scaling targets below it. Colour option: 116 × 64;
+room code and name fields: 50 px high; Fire: 334 × 286; Recenter:
+250 × 184; guarded settings: 174 × 48; slider rows: 310 × 48;
+switch rows: 310 × 64.
+Respect safe-area insets and reflow when the viewport differs from the
+reference dimensions. Keep controls large and the centre clear.
+
+STATES AND HANDOFF
+C1 Join: enter code and name, choose a free colour; the host assigns the
+seat. KITE and Riya are sample values.
+C2 Motion: ask for permission only from the explicit Enable Motion
+Controls action. Granted continues to calibration. Denied directs the
+player to browser/device permissions and Retry, including platform-specific
+recovery suggestions. Unsupported provides Help and suggests another
+browser or device. Unavailable checks HTTPS, access, device and readings.
+Treat platform steps as guidance, not guaranteed fixes; use actual browser
+capability/permission and motion status.
+C3 Calibration: hold level, record current orientation as centre, show
+success; Recalibrate returns to the instruction state.
+C4 Lobby: show connected player identity and motion ready status.
+Waiting for host is not actionable; motion settings and leave are.
+C5 Play: large Fire at the right edge and Recenter at the left edge,
+with a read-only gap between the thumbs. A tap fires once; the pressed
+variant gives immediate feedback. Recenter requires a 500 ms continuous
+hold, with visible progress. The settings control sits above the thumb
+zones and opens the sheet only after a 1000 ms continuous hold. Cancel
+a hold on early release, pointer cancellation or leaving the target.
+When a hold completes, trigger once; reset feedback on release. Prevent
+underlying gameplay input when the settings sheet is open. Keep eyes on
+TV: no score, clock, game field or tappable controls in the aim gap.
+C5-fire-pressed and C5-recenter-hold are the two explicit feedback PNGs.
+Hold durations are handoff proposals; tune with real-device playtesting.
+C6 Rotation: block gameplay when portrait and restore automatically on
+landscape; landscape reference and actual portrait PNG are both included.
+C7 Settings: sensitivity, dead zone, invert X/Y, reset defaults.
+Apply changes immediately, block the underlying play controls while open.
+Each inversion toggle includes its effect in plain language. The component
+page includes on and off states for both axes.
+Illustrative values: 1.0× sensitivity, 8% dead zone, both toggles off.
+Reset should restore the application's real defaults.
+C8 Connection: disconnected offers retry; reconnecting pauses input and
+automatically restores the session when possible; kicked returns to Join.
+Use live state and the actual session expiry, not mock room values.
+
+Implementation: static UI handoff for React + Tailwind; native browser
+motion and connection logic are outside the scope of this design.
