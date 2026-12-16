@@ -1,23 +1,49 @@
 # wiiwooh host screen assets
 
-Host layouts and arcade artwork for wiiwooh issue #23 by @NotAditya01, released under the [project MIT license](../../../LICENSE).
+Host screen layout and original UI/artwork by @NotAditya01, revised for issue #23. Original contributions are
+offered under the [project MIT license](../../../LICENSE).
 
-| PNG files | Artwork and source | License |
+## Official wiiwooh identity
+
+The winning logo pack is the work of **@prakhar81980**, not @NotAditya01.
+It is taken from the upstream project under the MIT license (copyright
+OpenCode IIIT Allahabad; see the repository LICENSE).
+
+- [Upstream brand pack](https://github.com/opencodeiiita/wiiwooh/tree/main/design/logo/prakhar81980)
+- [Winner's Figma](https://www.figma.com/design/0geY14NOOQ8KsAofjh8nXQ/Wiiwooh-icon-pack?node-id=0-1)
+- Source revision: `13ce2f7e4a20a3ca418ec68031df7c7120cd41e3`
+- Original variants: `banner.svg` / `banner.png`, `combined.svg` /
+  `combined.png`, `icon-circle.svg` / `icon-circle.png`.
+- H1 embeds the original banner and its tagline, with only transparent padding
+  cropped. The H2–H7 header uses the official icon and wordmark geometry with
+  white lettering for contrast; the tagline is omitted in the compact header.
+  The original variants also appear in the Figma Foundations board.
+
+The visual tokens and player mapping follow the [merged controller design by
+@PRAVIN-952006](https://github.com/opencodeiiita/wiiwooh/tree/main/design/controller-screens/PRAVIN-952006).
+The host layouts are distinct from that controller design.
+
+## Other artwork
+
+| Screens | Source / credits | License |
 | --- | --- | --- |
-| H1-create-room | Original join ticket, sample room QR, phone, mascot lineup and landscape | MIT |
-| H2-lobby, H2-lobby-start-disabled, H2-lobby-coop, H2-lobby-kick | Original lobby cards, status icons, controls and game illustrations | MIT |
-| H3-countdown, H3-countdown-2, H3-countdown-1 | Original countdown overlay and clock | MIT |
-| H4-fruit-slash | Original fruit sprites, motion trails and score display | MIT |
-| H5-target-rush | Original floating targets, reticles and score display | MIT |
-| H6-results | Original podium, mascot portraits, crown and fireworks | MIT |
-| H7-host-reconnecting, H7-host-error, H7-create-error | Original plug illustration, progress bar and recovery controls | MIT |
+| H1 | Original room layout, example QR | MIT |
+| H2 variants | Original controls, game tiles, status icons, player shapes and confirmation modal | MIT |
+| H3 variants | Original countdown dial and player chips | MIT |
+| H4 | Original fruit sprites, score HUD and swing trails | MIT |
+| H5 | Original targets, player reticles and score HUD | MIT |
+| H6 | Original results podium and scoreboard | MIT |
+| H7 variants | Original recovery panels, status icons and progress indicator | MIT |
 
-The custom [wiiwooh wordmark](https://www.figma.com/design/3vSDDusAUIuboKjYfdSmui/wiiwooh?node-id=4-103) is adapted from @NotAditya01's original logo design under the MIT license. The QR pattern encodes a sample local address.
+The illustrative QR encodes a reserved documentation address, not a live
+service. No third-party stock illustration, trademarked console imagery or
+proprietary game assets are used.
 
 ## Typography
 
-The screens use the following free fonts under the SIL Open Font License 1.1. No font binaries are redistributed in this folder.
+Free Google Fonts under SIL Open Font License 1.1. No font binaries are
+redistributed in this submission folder.
 
-- [Lilita One](https://github.com/google/fonts/tree/main/ofl/lilitaone) ([License](https://github.com/google/fonts/blob/main/ofl/lilitaone/OFL.txt))
-- [Plus Jakarta Sans](https://github.com/google/fonts/tree/main/ofl/plusjakartasans) ([License](https://github.com/google/fonts/blob/main/ofl/plusjakartasans/OFL.txt))
-- [JetBrains Mono](https://github.com/google/fonts/tree/main/ofl/jetbrainsmono) ([License](https://github.com/google/fonts/blob/main/ofl/jetbrainsmono/OFL.txt))
+- [Plus Jakarta Sans](https://github.com/google/fonts/tree/main/ofl/plusjakartasans) · [OFL](https://github.com/google/fonts/blob/main/ofl/plusjakartasans/OFL.txt)
+- [Inter](https://github.com/google/fonts/tree/main/ofl/inter) · [OFL](https://github.com/google/fonts/blob/main/ofl/inter/OFL.txt)
+- [JetBrains Mono](https://github.com/google/fonts/tree/main/ofl/jetbrainsmono) · [OFL](https://github.com/google/fonts/blob/main/ofl/jetbrainsmono/OFL.txt)
