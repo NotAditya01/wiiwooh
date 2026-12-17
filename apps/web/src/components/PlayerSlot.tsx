@@ -14,7 +14,6 @@ export default function PlayerSlot({ index, player }: { index: number; player?: 
     );
   }
 
-  // Socket payloads are typed rather than parsed, so fall back to the first palette entry if an unknown colour arrives.
   const hex = PLAYER_HEX[player.color] ?? PLAYER_HEX.orange;
 
   return (
@@ -40,8 +39,10 @@ export default function PlayerSlot({ index, player }: { index: number; player?: 
       </div>
       <span className="max-w-full truncate text-lg font-semibold tracking-[-0.01em]">{player.name}</span>
       <span
-        className={`flex items-center gap-1.5 rounded-full bg-pill px-3 py-1 text-[11px] font-semibold uppercase tracking-wider ${
-          player.ready ? "text-ink" : "text-muted"
+        className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-wider ${
+          player.ready
+            ? "border-accent/30 bg-accent/10 text-ink"
+            : "border-transparent bg-pill text-muted"
         }`}
       >
         <span
