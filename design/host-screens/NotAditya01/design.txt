@@ -1,0 +1,82 @@
+wiiwooh / Host screens / @NotAditya01
+Issue #23 · PR #31 revision · 17 December 2026
+1920 × 1080 (16:9), 14 screen frames, PNG at 1×.
+
+Figma (anyone with the link can view)
+https://www.figma.com/design/M8sCEQVxAvdsMXzpY9AVI4/wiiwooh-%E2%80%94-Host-Screens-%C2%B7--23-%C2%B7-NotAditya01?node-id=152348496-2
+
+Components
+https://www.figma.com/design/M8sCEQVxAvdsMXzpY9AVI4/wiiwooh-%E2%80%94-Host-Screens-%C2%B7--23-%C2%B7-NotAditya01?node-id=152348496-3
+
+H1–H7 read left to right; alternate states are arranged below their main frame.
+The Components page contains the foundations, buttons, status chips, player
+cards, score chips, room controls, mode switches and game-picker components.
+
+VISUAL SYSTEM
+Use the official @prakhar81980 brand pack and the palette and player identity
+mapping from the merged controller-screen design (@PRAVIN-952006, issue #24).
+The main banner uses the original "Swing. Tilt. Play." artwork. The compact
+header retains the original circular icon and uses the official wordmark in
+white for the dark surface. The full brand assets are shown on Foundations.
+
+Canvas / playfield                 #0D1117
+Elevated console panel             #121526
+Hairline bezel / border            #232842
+Primary CTA / selected focus       #5B4BFF
+CTA gradient                       #6657FF → #4B3BEB
+Motion ready / active              #14D9B5
+Mint highlight                     #52F2D4
+Secondary label                    #7D859E
+Supporting copy                    #C5CBDB
+Headings / score                   #FFFFFF
+Warning / reconnecting             #F59E0B
+Danger / error / kick              #EF4444
+Scrim                              #080A10 at 76%
+
+PLAYER IDENTITY
+P1  Circle    Sky Blue     #38BDF8
+P2  Triangle  Warm Orange  #FB923C
+P3  Diamond   Bright Green #4ADE80
+P4  Square    Vivid Pink   #F472B6
+Carry the shape and P-label through every state, including HUD and reticles,
+so a player can recognize their seat without relying on colour alone. Keep
+mapping by seat index consistent with the merged controller design. The older
+shared runtime PLAYER_COLORS ordering starts orange / sky; align that mapping
+at implementation rather than silently swapping the design's P1/P2 colours.
+
+FREE TYPEFACES / SIL Open Font License 1.1
+Plus Jakarta Sans — 700 Bold / 600 SemiBold, headings.
+Inter — 500 Medium / 600 SemiBold, body text, status labels and buttons.
+JetBrains Mono — 700 Bold, room codes, timer, scores and player numbers.
+Source links and licensing in LICENSE-ASSETS.md.
+
+LAYOUT
+8 px base spacing grid; use 16, 24, 32 and 48 px inner gutters and 64/96 px
+screen margins. Bezel strokes use 1–4 px; optical adjustments are intentional.
+Use dark panels sparingly, clear mint status and an indigo selected outline.
+Keep the TV stage 16:9; scale the whole frame uniformly. Preserve the shared
+HUD layout, player order and readable text at couch distance. The bright fruit
+illustrations are gameplay items, not a second interface palette.
+
+STATE NOTES
+H1: create a room, then display the active HTTPS join URL as a QR with a white
+quiet zone and the actual four-character code. W7K9 and the QR are illustrative
+(the QR encodes a documentation-only TEST-NET address, not a live room).
+H2: show four fixed slots. Disable Start while any connected player needs
+motion setup, explaining which player is waiting. An open slot does not block
+a round when connected players are ready. Confirm before freeing a kicked
+player's seat. Party uses individual scores; Co-op uses a shared score.
+H3: 3 / 2 / 1 each for one second; round timer starts when the countdown ends.
+H4: centered timer, individual seat score chips, shaped/labelled swing trails.
+H5: identical HUD placement, distinct P1–P4 shaped and labelled reticles.
+H6: rank by score; retain disconnected player's score and visible status.
+Play Again repeats setup; Back to Lobby returns to the picker.
+H7: retain room code during the 15-second reconnect window and retry
+automatically; after expiry offer Create New Room; creation failure offers Retry.
+
+HANDOFF
+Static mockups, not game assets or a working prototype. React + Tailwind can
+render room, lobby, status, countdown and results; Phaser renders the shared
+playfield, targets, sprites, trails and feedback. Use the reusable Figma
+components as the reference for the interface states. No proprietary console
+branding or third-party game artwork is included.
