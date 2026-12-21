@@ -77,3 +77,135 @@
   src: url(./fonts/jetbrains-mono-2.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+
+/* settings range slider */
+.wiiwooh-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 48px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.wiiwooh-slider:focus-visible {
+  outline: 2px solid #14D9B5;
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.wiiwooh-slider::-webkit-slider-runnable-track {
+  height: 14px;
+  border-radius: 9999px;
+  border: 1px solid #232842;
+  background:
+    linear-gradient(
+      to right,
+      #14D9B5 0%,
+      #14D9B5 var(--slider-fill, 50%),
+      #232842 var(--slider-fill, 50%),
+      #232842 100%
+    )
+    center / calc(100% - 14px) 4px no-repeat,
+    #0D1117;
+}
+
+.wiiwooh-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 30px;
+  margin-top: -9px;
+  border-radius: 6px;
+  border: 2px solid #0D1117;
+  background-color: #FFFFFF;
+  background-image:
+    linear-gradient(#121526, #121526),
+    linear-gradient(#121526, #121526),
+    linear-gradient(#121526, #121526);
+  background-size: 2px 12px;
+  background-position: 5px center, center center, calc(100% - 5px) center;
+  background-repeat: no-repeat;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wiiwooh-slider:active::-webkit-slider-thumb {
+  transform: scale(1.06);
+}
+
+.wiiwooh-slider::-moz-range-track {
+  height: 14px;
+  border-radius: 9999px;
+  border: 1px solid #232842;
+  background:
+    linear-gradient(
+      to right,
+      #14D9B5 0%,
+      #14D9B5 var(--slider-fill, 50%),
+      #232842 var(--slider-fill, 50%),
+      #232842 100%
+    )
+    center / calc(100% - 14px) 4px no-repeat,
+    #0D1117;
+}
+
+.wiiwooh-slider::-moz-range-thumb {
+  width: 24px;
+  height: 30px;
+  border-radius: 6px;
+  border: 2px solid #0D1117;
+  background-color: #FFFFFF;
+  background-image:
+    linear-gradient(#121526, #121526),
+    linear-gradient(#121526, #121526),
+    linear-gradient(#121526, #121526);
+  background-size: 2px 12px;
+  background-position: 5px center, center center, calc(100% - 5px) center;
+  background-repeat: no-repeat;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wiiwooh-slider:active::-moz-range-thumb {
+  transform: scale(1.06);
+}
+
+@keyframes controller-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes controller-pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+}
+
+.wiiwooh-spin {
+  animation: controller-spin 1.6s linear infinite;
+}
+
+.wiiwooh-pulse-dot {
+  animation: controller-pulse-dot 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wiiwooh-spin,
+  .wiiwooh-pulse-dot {
+    animation: none;
+  }
+
+  .wiiwooh-slider::-webkit-slider-thumb,
+  .wiiwooh-slider::-moz-range-thumb {
+    transition: none;
+  }
+}
