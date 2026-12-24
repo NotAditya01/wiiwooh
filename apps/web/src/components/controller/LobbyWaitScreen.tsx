@@ -27,7 +27,7 @@ export function LobbyWaitScreen({
   const slot = getPlayerSlot(playerColor);
   const initial = getPlayerInitial(playerName);
   const displayName = (playerName.trim() || "Player").toUpperCase();
-  const formattedRoom = formatRoomCodeSpaced(roomCode || "----");
+  const formattedRoom = formatRoomCodeSpaced(roomCode.trim() || "----");
 
   return (
     <ControllerShell
