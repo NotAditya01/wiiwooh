@@ -84,6 +84,7 @@ export default function DevControllerPage() {
   const [fireCount, setFireCount] = useState(0);
   const [recenterCount, setRecenterCount] = useState(0);
   const [retryAttempt, setRetryAttempt] = useState(2);
+  const [settingsFrom, setSettingsFrom] = useState<"lobby-wait" | "play">("lobby-wait");
 
   return (
     <div className="relative">
@@ -139,6 +140,7 @@ export default function DevControllerPage() {
           motionReady
           onOpenSettings={() => {
             setLastEvent("onOpenSettings()");
+            setSettingsFrom("lobby-wait");
             setState("settings");
           }}
         />
@@ -160,6 +162,7 @@ export default function DevControllerPage() {
           }}
           onOpenSettings={() => {
             setLastEvent("onOpenSettings()");
+            setSettingsFrom("play");
             setState("settings");
           }}
         />
@@ -198,7 +201,7 @@ export default function DevControllerPage() {
           }}
           onDone={() => {
             setLastEvent("onDone()");
-            setState("play");
+            setState(settingsFrom);
           }}
         />
       )}
