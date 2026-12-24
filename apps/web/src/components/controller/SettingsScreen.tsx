@@ -20,13 +20,13 @@ export type SettingsScreenProps = {
   playerName?: string;
   playerColor?: PlayerColor;
   sensitivity: number;
-  deadZone?: number;
-  invertX?: boolean;
-  invertY?: boolean;
+  deadZone: number;
+  invertX: boolean;
+  invertY: boolean;
   onSensitivityChange: (value: number) => void;
-  onDeadZoneChange?: (value: number) => void;
-  onInvertXChange?: (value: boolean) => void;
-  onInvertYChange?: (value: boolean) => void;
+  onDeadZoneChange: (value: number) => void;
+  onInvertXChange: (value: boolean) => void;
+  onInvertYChange: (value: boolean) => void;
   onResetDefaults?: () => void;
   onDone: () => void;
 };
@@ -52,7 +52,7 @@ function AxisSwitchRow({
 }: {
   label: string;
   checked: boolean;
-  onToggle?: (next: boolean) => void;
+  onToggle: (next: boolean) => void;
 }) {
   return (
     <button
@@ -60,7 +60,7 @@ function AxisSwitchRow({
       role="switch"
       aria-checked={checked}
       aria-label={label}
-      onClick={() => onToggle?.(!checked)}
+      onClick={() => onToggle(!checked)}
       className="flex min-h-12 w-full touch-manipulation items-center justify-between gap-3 rounded-xl border border-[#232842] bg-[#121526] px-3.5 py-2 text-left transition-colors duration-150 hover:border-[#7D859E]/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14D9B5]"
     >
       <span
@@ -105,9 +105,9 @@ export function SettingsScreen({
   playerName = "Maya",
   playerColor = "sky",
   sensitivity,
-  deadZone = DEFAULT_DEAD_ZONE,
-  invertX = false,
-  invertY = false,
+  deadZone,
+  invertX,
+  invertY,
   onSensitivityChange,
   onDeadZoneChange,
   onInvertXChange,
@@ -134,9 +134,9 @@ export function SettingsScreen({
       return;
     }
     onSensitivityChange(DEFAULT_SENSITIVITY);
-    onDeadZoneChange?.(DEFAULT_DEAD_ZONE);
-    onInvertXChange?.(false);
-    onInvertYChange?.(false);
+    onDeadZoneChange(DEFAULT_DEAD_ZONE);
+    onInvertXChange(false);
+    onInvertYChange(false);
   };
 
   return (
@@ -211,7 +211,7 @@ export function SettingsScreen({
                 value={safeDeadZone}
                 style={deadZoneStyle}
                 aria-valuetext={formatDeadZone(safeDeadZone)}
-                onChange={(e) => onDeadZoneChange?.(clampDeadZone(Number(e.target.value)))}
+                onChange={(e) => onDeadZoneChange(clampDeadZone(Number(e.target.value)))}
                 className="wiiwooh-slider"
               />
               <SliderTicks count={11} />
